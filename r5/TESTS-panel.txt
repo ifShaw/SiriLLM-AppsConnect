@@ -1,0 +1,26 @@
+pass three rules match expected URLs
+pass no identity rewrite or unrelated rule match
+pass blank settings do not call provider
+pass token required
+pass reject cross-site mutation
+pass panel defaults to OpenAI and Luna
+pass persist harmless model, re-open with no key and no model calls
+pass invalid characters rejected, stored settings intact
+pass denied model-list permission gives labelled candidate list
+pass test uses draft and does not silently save
+pass key preserved and masked on re-open
+pass Siri uses saved credentials and Luna
+pass online picker only latest models
+pass Sol cannot select none
+pass selection updated and save bar available
+pass saved model switch and high effort persist, next Siri uses chosen model and same key
+pass costs persisted for both models
+pass Luna cached input and reasoning included once
+pass Sol pricing
+pass cost card rendered
+pass readback card loads authenticated cached response
+pass user gesture invokes a local voice, no cloud TTS
+pass stop cancels browser speech
+pass clearing key halts model calls
+pass expired panel token cannot write
+25 passed; r5 built JS, mock DOM and transport only

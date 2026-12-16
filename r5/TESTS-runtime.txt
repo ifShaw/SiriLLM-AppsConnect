@@ -1,0 +1,49 @@
+PASS missing key no network
+PASS gpt-6-luna request effort legacy
+PASS gpt-6-luna exact cost cache write + cache read + total output
+PASS gpt-6.1-terra request effort none
+PASS gpt-6.1-terra exact cost cache write + cache read + total output
+PASS gpt-6.2-sol request effort high
+PASS gpt-6.2-sol exact cost cache write + cache read + total output
+PASS gpt-6.3-astra request effort max
+PASS gpt-6.3-astra exact cost cache write + cache read + total output
+PASS incompatible none omitted for Sol
+PASS API default omits effort; missing usage unpriced
+PASS retry counts attempts but only available usage
+PASS long context uses model-doc rate multipliers
+PASS unpriceable response stays successful service_tier
+PASS unpriceable response stays successful model
+PASS unpriceable response stays successful usage
+PASS 401 handled and marked unpriced
+PASS cost storage failure does not interrupt Siri
+PASS saved session continuation and cost accumulation
+PASS VisualIntelligence disabled pass through
+PASS WritingTools disabled pass through
+PASS invalid request body retains pass-through
+PASS grok unchanged network route; no OpenAI charge
+PASS claude unchanged network route; no OpenAI charge
+PASS gemini unchanged network route; no OpenAI charge
+PASS deepseek unchanged network route; no OpenAI charge
+PASS auto search uses Responses, selected reasoning, private store:false
+PASS voice friendly prompt preserves textual Siri reply
+PASS source returned and displayed
+PASS search usage uses billable count, not event count
+PASS missing tool usage marked partial, token costs retained
+PASS 403 fallback is explicit and preserves ordinary chat
+PASS 429 does not retry another billable call
+PASS automatic no search still gives normal Siri text
+PASS explicit drawing directly invokes image API without chat or search
+PASS image charge priced from usage
+PASS Siri image fetch serves local PNG binary
+PASS wrong image host yields local 404 not network
+PASS unknown local image fails closed
+PASS missing image usage unpriced, no zero-cost claim
+PASS clear old stats leaves key, session and cost ledger
+PASS settings write failure not reported as success
+PASS invalid reasoning rejected
+PASS authenticated local readback accesses only recent cached reply
+PASS local readback requires token
+PASS explicit panel search test requires web tool
+PASS r4 ledger included read-only
+PASS invalid budget rejected
+dist: 48 passed
