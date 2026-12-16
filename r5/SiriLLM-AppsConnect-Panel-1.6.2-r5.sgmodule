@@ -1,0 +1,42 @@
+#!name = Siri 大模型 · 网页面板版 r5
+#!desc = 停用旧版后启用 R5；从千问扩展「反馈与申诉」打开本地面板。自动联网需 Responses 写权限，绘图需 Images 写权限，默认关闭绘图。语音实际播报由 iOS 设置控制。请使用限额测试密钥，勿在普通网页填写。
+#!author = baby (Yu9191) / local configuration revision r5
+#!category = AI
+#!version = 1.6.2-r5
+
+# Based on Siri LLM 1.6.2. Local configuration revision, 2026-12-16.
+# Locally revised request and web bundles. No account rewrite. Narrow local generated-image retrieval rule.
+# Shared panel settings take precedence over the defaults below. Script storage
+# can contain plaintext secrets and chat history. Never share URLs containing a token.
+# If the connection changes, close the page. Never enter a production key.
+# Do not enable other Siri LLM editions at the same time.
+[Script]
+SiriLLM.request = type=http-request, pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$, requires-body=1, max-size=4194304, timeout=120, engine=webview, script-path=https://raw.githubusercontent.com/ifShaw/SiriLLM-AppsConnect/865e71010483426454452108346e0687d1f4389e/r5/SiriLLM.r5.request.js, argument=Provider="openai"&OpenAIModel="gpt-6-luna"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="OFF"&Timeout="60"&OpenAIReasoning="legacy"&MonthlyBudget="100"&WebSearch="auto"&VoiceStyle="off"
+SiriLLM.web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, requires-body=1, max-size=262144, timeout=70, engine=webview, script-path=https://raw.githubusercontent.com/ifShaw/SiriLLM-AppsConnect/865e71010483426454452108346e0687d1f4389e/r5/SiriLLM.r5.web.js, argument=Provider="openai"&OpenAIModel="gpt-6-luna"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="OFF"&Timeout="60"&OpenAIReasoning="legacy"&MonthlyBudget="100"&WebSearch="auto"&VoiceStyle="off"
+
+SiriLLM.image = type=http-request, pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]{32}\.(?:png|jpg|webp)(?:\?.*)?$, requires-body=0, binary-body-mode=1, timeout=10, engine=webview, script-path=https://raw.githubusercontent.com/ifShaw/SiriLLM-AppsConnect/865e71010483426454452108346e0687d1f4389e/r5/SiriLLM.r5.image.js, argument=LogLevel="OFF"
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
+
+# MIT License
+# 
+# Copyright (c) 2026 baby (Yu9191)
+# 
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+# 
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+# 
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
